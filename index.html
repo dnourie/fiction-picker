@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What should I read next?</title>
+<style>
+:root{color-scheme:light;--ink:#262b28;--muted:#626b63;--paper:#f6f3ec;--white:#fffefa;--accent:#315744;--line:#d9ddd4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{width:min(760px,calc(100% - 36px));margin:54px auto 36px}h1,h2,.book-title{font-family:Georgia,serif}h1{font-weight:500;font-size:clamp(34px,6vw,51px);letter-spacing:-1.7px;line-height:1.1;margin:0 0 12px}p{margin:0}.muted{color:var(--muted)}.top{margin-bottom:30px}.panel{background:var(--white);border:1px solid var(--line);padding:clamp(19px,4vw,32px);border-radius:18px;box-shadow:0 7px 25px #222b2210}.options{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}.choices{display:flex;gap:6px}.choices label{position:relative}.choices input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.choices span{display:grid;place-items:center;width:43px;height:43px;border:1px solid var(--line);border-radius:9px;font-weight:600}.choices input:checked+span{background:var(--accent);border-color:var(--accent);color:white}.choices input:focus-visible+span{outline:3px solid #80a48c;outline-offset:2px}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--white);color:var(--accent);padding:12px 17px;border-radius:10px;font-weight:600}button.primary{display:block;width:100%;background:var(--accent);color:white;border-color:var(--accent);font-size:17px}button:disabled{opacity:.5;cursor:not-allowed}button:hover{filter:brightness(.96)}button:focus-visible,summary:focus-visible{outline:3px solid #80a48c;outline-offset:2px}.results{display:grid;gap:12px;margin-top:22px}.book{padding:20px 21px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:11px;animation:appear .25s ease-out}.book-title{font-size:23px;line-height:1.22;margin:0 0 6px;font-weight:500}.author{color:var(--muted);font-size:14px}.empty{border:1px dashed var(--line);text-align:center;padding:38px 12px;color:var(--muted);border-radius:11px}details{margin-top:27px;border-top:1px solid var(--line);padding-top:18px}summary{cursor:pointer;font-weight:600;color:var(--accent)}.manage{margin-top:14px;display:grid;gap:12px}textarea{width:100%;min-height:130px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:var(--white);padding:12px;font:13px/1.5 ui-monospace,monospace}.actions{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:13px}.status{min-height:1.6em;color:var(--muted)}.footer{font-size:13px;margin-top:20px;color:var(--muted)}@keyframes appear{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.book{animation:none}}@media(max-width:480px){main{margin-top:30px}.choices span{width:37px;height:40px}}
+
+[hidden]{display:none!important}.save-form{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.save-form label{flex:1;min-width:180px;font-size:14px;font-weight:600}.save-form input{display:block;width:100%;margin-top:6px;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:12px 14px;border-radius:10px;font:inherit;font-weight:400}.save-form input:focus-visible{outline:3px solid #80a48c;outline-offset:2px}.save-form button{background:var(--accent);color:white;border-color:var(--accent)}.archive{margin-top:24px}.archive h2{font-weight:500;font-size:28px;margin:0 0 12px}.archive-list{display:grid;gap:10px;margin:0 0 16px}.saved-list{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:10px}.saved-list summary{display:flex;align-items:center;gap:10px;justify-content:space-between;list-style:none}.saved-list summary::before{content:'›';font-size:20px;line-height:1}.saved-list[open] summary::before{transform:rotate(90deg)}.saved-list summary .saved-name{flex:1;overflow-wrap:anywhere}.saved-list summary .saved-info{font-size:12px;color:var(--muted);font-weight:400;text-align:right}.saved-list ol{padding-left:23px;margin:14px 0 0}.saved-list li{padding:7px 0}.saved-list li+li{border-top:1px solid var(--line)}.saved-book{font-family:Georgia,serif;font-size:18px;line-height:1.3}.archive .actions button{padding:8px 12px;font-size:13px}.archive .status{margin-top:8px}.archive-note{margin:0 0 14px}
+</style>
+</head>
+<body><main>
+<header class="top"><h1>What should I read next?</h1><p class="muted"><span id="count"></span> books in your reading collection.</p></header>
+<section class="panel">
+<div class="options"><label id="choice-label">How many choices?</label><div class="choices" role="radiogroup" aria-labelledby="choice-label">
+<label><input type="radio" name="quantity" value="1"><span>1</span></label>
+<label><input type="radio" name="quantity" value="2"><span>2</span></label>
+<label><input type="radio" name="quantity" value="3" checked><span>3</span></label>
+<label><input type="radio" name="quantity" value="4"><span>4</span></label>
+<label><input type="radio" name="quantity" value="5"><span>5</span></label>
+</div></div>
+<button class="primary" id="pick" type="button" disabled>Surprise me</button>
+<section id="results" class="results" aria-live="polite"><div class="empty">Add your books below to start picking.</div></section>
+<form id="save-draw" class="save-form" hidden>
+<label for="draw-name">Name this selection<input id="draw-name" maxlength="100" placeholder="e.g. January 2027" autocomplete="off" required></label>
+<button id="save-draw-button" type="submit">Save selection</button>
+</form>
+<p id="draw-status" class="small status" role="status" hidden></p>
+<details id="collection-panel" open><summary>Manage your collection</summary><div class="manage">
+<p class="muted small">Paste or type your own reading list, one book per line (title | author). You can also import a text file. Your list is saved in this browser; no account or connection to a reading service is needed.</p>
+<textarea id="editor" aria-label="Fiction collection in title and author format" spellcheck="false" placeholder="Book title | Author name"></textarea>
+<div class="actions"><button id="save">Use updated list</button><button id="export">Export list</button><button type="button" id="import-books">Import list</button><input type="file" id="books-file" accept=".txt,text/plain" hidden></div>
+<p class="small status" id="status" role="status"></p></div></details>
+</section>
+<section class="panel archive" aria-labelledby="archive-heading">
+<h2 id="archive-heading">Saved selections</h2>
+<div id="archive-list" class="archive-list"></div>
+<p class="muted small archive-note">Saved in this browser. Export a backup to keep your selections if you switch browsers or clear browser data.</p>
+<div class="actions"><button type="button" id="export-archive">Export backup</button><button type="button" id="import-archive">Restore backup</button><input type="file" id="archive-file" accept=".json,application/json" hidden></div>
+<p class="small status" id="archive-status" role="status"></p>
+</section>
+<p class="footer">Selections are random, with no duplicate books in a draw.</p>
+</main>
+<script>
+"use strict";
+const initial = [];
+const byId = id => document.getElementById(id);
+const key = 'fiction-picker-public-collection-v1';
+let books = initial.slice();
+let currentDraw = [];
+const archiveKey='fiction-picker-public-selections-v1';
+function validSelection(x){
+  return x && typeof x.name==='string' && x.name.trim() && x.name.length<=100 && typeof x.savedAt==='string' && Number.isFinite(Date.parse(x.savedAt)) && Array.isArray(x.books) && x.books.length>=1 && x.books.length<=5 && x.books.every(b=>Array.isArray(b)&&b.length===2&&typeof b[0]==='string'&&b[0].trim()&&typeof b[1]==='string');
+}
+let archive=[];
+let archiveStorageReadable=true;
+try {
+  const raw=localStorage.getItem(archiveKey);
+  if(raw!==null){const items=JSON.parse(raw);if(!Array.isArray(items)||!items.every(validSelection))throw new Error('Invalid archive');archive=items;}
+} catch {archiveStorageReadable=false;}
+function showDrawStatus(message){byId('draw-status').hidden=false;byId('draw-status').textContent=message;}
+function nameKey(name){return name.trim().toLocaleLowerCase();}
+function saveArchive(){
+  if(!archiveStorageReadable)return false;
+  try{localStorage.setItem(archiveKey,JSON.stringify(archive));return true;}catch{return false;}
+}
+function renderArchive(){
+  const list=byId('archive-list');list.replaceChildren();
+  byId('export-archive').disabled=archive.length===0;
+  if(!archive.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Your saved monthly selections will appear here.';list.append(empty);return;}
+  for(const item of archive){
+    const section=document.createElement('details');section.className='saved-list';
+    const summary=document.createElement('summary');
+    const name=document.createElement('span');name.className='saved-name';name.textContent=item.name;
+    const info=document.createElement('span');info.className='saved-info';
+    info.textContent=item.books.length+' '+(item.books.length===1?'book':'books')+' · '+new Date(item.savedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
+    summary.append(name,info);
+    const ol=document.createElement('ol');
+    for(const [title,author] of item.books){const li=document.createElement('li'),t=document.createElement('div'),a=document.createElement('div');t.className='saved-book';t.textContent=title;a.className='author';a.textContent=author;li.append(t,a);ol.append(li);}
+    section.append(summary,ol);list.append(section);
+  }
+}
+function saveNamedDraw(event){
+  event.preventDefault();
+  if(!currentDraw.length)return;
+  const input=byId('draw-name'),name=input.value.trim();
+  if(!name){showDrawStatus('Enter a name for this selection.');return;}
+  if(archive.some(item=>nameKey(item.name)===nameKey(name))){showDrawStatus('A selection with that name already exists. Choose another name to keep both.');return;}
+  archive.unshift({name,savedAt:new Date().toISOString(),books:currentDraw.map(b=>b.slice())});
+  const persisted=saveArchive();renderArchive();
+  byId('archive-list').firstElementChild.open=true;
+  input.value='';
+  showDrawStatus(persisted?'Saved “'+name+'”.':'Saved for this session only. Export a backup before closing the page.');
+}
+function downloadFile(filename,data,type){
+  const url=URL.createObjectURL(new Blob([data],{type})),link=document.createElement('a');
+  link.href=url;link.download=filename;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+async function restoreArchive(event){
+  const file=event.target.files[0];if(!file)return;
+  const status=byId('archive-status');
+  try{
+    const imported=JSON.parse(await file.text());
+    if(imported.format!=='fiction-picker-selections-v1'||!Array.isArray(imported.selections)||!imported.selections.every(validSelection))throw new Error('Invalid backup');
+    const keys=new Set(archive.map(x=>nameKey(x.name)));let added=0;
+    for(const item of imported.selections){if(keys.has(nameKey(item.name)))continue;archive.push(item);keys.add(nameKey(item.name));added++;}
+    archive.sort((a,b)=>Date.parse(b.savedAt)-Date.parse(a.savedAt));
+    const persisted=saveArchive();renderArchive();
+    status.textContent='Restored '+added+' selection'+(added===1?'':'s')+'. '+(imported.selections.length-added)+' existing name(s) kept unchanged.'+(persisted?'':' Export a backup before closing; changes could not be stored permanently.');
+  }catch{status.textContent='Could not restore this file. Choose a Fiction Picker JSON backup.';}
+  finally{event.target.value='';}
+}
+
+try {let saved=JSON.parse(localStorage.getItem(key));if(Array.isArray(saved)&&saved.length&&saved.every(x=>Array.isArray(x)&&typeof x[0]==='string'&&typeof x[1]==='string'&&x[0].trim()))books=saved;} catch {}
+function refresh(){byId('pick').disabled=books.length===0;byId('count').textContent=books.length;byId('editor').value=books.map(b=>b.join(' | ')).join('\n');}
+function choose(pool,n){let a=pool.slice();n=Math.min(n,a.length);for(let i=0;i<n;i++){const j=i+Math.floor(Math.random()*(a.length-i));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,n);}
+function draw(){if(!books.length)return;const n=Number(document.querySelector('input[name=quantity]:checked').value),results=byId('results');results.replaceChildren();currentDraw=choose(books,n);byId('save-draw').hidden=false;byId('draw-status').hidden=true;for(const [title,author] of currentDraw){const card=document.createElement('article');card.className='book';const heading=document.createElement('h2');heading.className='book-title';heading.textContent=title;const writer=document.createElement('p');writer.className='author';writer.textContent=author;card.append(heading,writer);results.append(card);}byId('pick').textContent='Shuffle again';}
+byId('pick').addEventListener('click',draw);
+document.querySelectorAll('input[name=quantity]').forEach(el=>el.addEventListener('change',()=>{if(byId('pick').textContent==='Shuffle again')draw();}));
+byId('save').addEventListener('click',()=>{let map=new Map();for(let line of byId('editor').value.split(/\r?\n/)){line=line.trim();if(!line)continue;let [title,...rest]=line.split('|'); title=title.trim();const author=rest.join('|').trim();if(title){map.set((title+'|'+author).toLowerCase(),[title,author]);}}if(!map.size){byId('status').textContent='Enter at least one book before saving.';return;}books=[...map.values()];let persisted=true;try{localStorage.setItem(key,JSON.stringify(books));}catch{persisted=false;}refresh();byId('status').textContent=persisted?'Updated '+books.length+' books.':'Updated for this session. Browser storage is unavailable; export the list to keep it.';if(byId('pick').textContent==='Shuffle again')draw();else byId('results').firstElementChild.textContent='Your next adventure awaits.';});
+byId('export').addEventListener('click',()=>{const blob=new Blob([books.map(b=>b.join(' | ')).join('\n')+'\n'],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='fiction-collection.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+byId('save-draw').addEventListener('submit',saveNamedDraw);
+byId('export-archive').addEventListener('click',()=>{downloadFile('fiction-picker-selections.json',JSON.stringify({format:'fiction-picker-selections-v1',selections:archive},null,2),'application/json');});
+byId('import-archive').addEventListener('click',()=>byId('archive-file').click());
+byId('archive-file').addEventListener('change',restoreArchive);
+byId('import-books').addEventListener('click',()=>byId('books-file').click());
+byId('books-file').addEventListener('change',async event=>{const file=event.target.files[0];if(!file)return;try{byId('editor').value=await file.text();byId('status').textContent='List loaded. Review it and click Use updated list to save.';}catch{byId('status').textContent='Unable to read the text file.';}finally{event.target.value='';}});
+refresh();
+if(books.length){byId('collection-panel').open=false;byId('results').firstElementChild.textContent='Your next adventure awaits.';}
+renderArchive();
+if(!archiveStorageReadable)byId('archive-status').textContent='Saved selections could not be loaded from browser storage. Export any new selections before closing.';
+</script></body></html>
