@@ -2,6 +2,8 @@
 
 A simple, private reading-list randomizer for those moments when you have too many books to choose from.
 
+Created by ChatGPT in collaboration with the repository owner.
+
 ## Screenshot
 
 ![Fiction Picker showing a sample reading list and a named saved selection](screenshot.png)
@@ -22,6 +24,18 @@ A simple, private reading-list randomizer for those moments when you have too ma
    You can also import a plain text file with the same format.
 4. Click **Use updated list**.
 5. Choose 1–5 suggestions and click **Surprise me**.
+
+## Build your reading list with ChatGPT
+
+Already have a collection of PDFs, ebooks, or Kindle or Google Play Books titles? You can ask ChatGPT to help create a list instead of typing every title manually.
+
+Try this prompt:
+
+> Help me create a reading list for Fiction Picker. Use the titles and authors from my selected ebook collection, authorized local PDF/ebook folder, or a list or screenshots I provide. Include only the books in that collection, remove duplicates, and return a plain text file with one book per line in the format `Book title | Author name`. Do not guess missing titles or authors; flag anything uncertain for me to check.
+
+Depending on the ChatGPT version, available integrations, computer access, and permissions, it may be able to read book metadata directly from a folder or your library app. If direct access is unavailable, provide an exported list of titles, screenshots of your collection, or a directory listing. You don't need to upload the full texts of your books.
+
+Review the results for accuracy, then import the text file under **Manage your collection** and click **Use updated list**. Keep your personal book list private; there's no need to post it on GitHub.
 
 ## Features
 
